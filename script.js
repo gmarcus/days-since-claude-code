@@ -234,7 +234,8 @@ const elements = {
     content: document.getElementById('content'),
     error: document.getElementById('error'),
     dayCount: document.getElementById('day-count'),
-    errorMessage: document.getElementById('error-message')
+    errorMessage: document.getElementById('error-message'),
+    snarkMessage: document.getElementById('snark-message')
 };
 
 // State transition functions
@@ -260,6 +261,21 @@ function showContent(days) {
     } else {
         elements.dayCount.style.color = 'var(--color-red)';
     }
+
+    // Display snark message
+    displaySnark(days);
+}
+
+// Display snark message with tier-appropriate styling
+function displaySnark(days) {
+    const { message, tierLevel } = getSnarkMessage(days);
+
+    // Set message text
+    elements.snarkMessage.textContent = message;
+
+    // Remove all tier classes, add current tier
+    elements.snarkMessage.className = 'snark-message';
+    elements.snarkMessage.classList.add(`snark-tier-${tierLevel}`);
 }
 
 function showError(message) {
