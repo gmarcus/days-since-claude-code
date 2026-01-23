@@ -1,5 +1,5 @@
 ---
-status: complete
+status: diagnosed
 phase: 01-core-display-api
 source: [01-01-SUMMARY.md, 01-02-SUMMARY.md, 01-03-SUMMARY.md]
 started: 2026-01-23T01:50:00Z
@@ -57,5 +57,9 @@ skipped: 0
   reason: "User reported: The text under the day counter is hard to read"
   severity: major
   test: 2
-  artifacts: []
-  missing: []
+  root_cause: ".day-label uses color: var(--color-black) which has no contrast against black stripes in background"
+  artifacts:
+    - path: "style.css"
+      issue: ".day-label color (#1a1a1a) invisible against black stripes"
+  missing:
+    - "Add text-shadow or background to .day-label for contrast against both stripe colors"
