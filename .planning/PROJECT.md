@@ -8,32 +8,51 @@ A single-page web app that displays how many days have passed since the last Cla
 
 Show the day count with personality — the number and the snark are the whole point.
 
+## Current State
+
+**Version:** v1 MVP (shipped 2026-01-23)
+**LOC:** 581 lines (HTML/CSS/JS)
+**Tech Stack:** Vanilla HTML, CSS, JavaScript (no frameworks)
+
 ## Requirements
 
 ### Validated
 
-(None yet — ship to validate)
+- Fetch latest Claude Code release date from GitHub API — v1
+- Calculate and display days since last release — v1
+- Industrial safety sign styling (yellow/black aesthetic) — v1
+- Random snarky message that scales with time decay — v1
+- Single page, no navigation needed — v1
+- Loading state while fetching — v1
+- Responsive layout (mobile + desktop) — v1
+- localStorage caching with TTL — v1
+- Graceful error handling — v1
+- 6-tier snark escalation system — v1
 
 ### Active
 
-- [ ] Fetch latest Claude Code release date from GitHub API
-- [ ] Calculate and display days since last release
-- [ ] Industrial safety sign styling (yellow/black aesthetic)
-- [ ] Random snarky message that scales with time decay
-- [ ] Single page, no navigation needed
+(None — see v2 enhancements below)
+
+### v2 Enhancements (Future)
+
+- [ ] Display release version number and date as secondary info
+- [ ] Dark mode support
+- [ ] Subtle animations on load or counter update
+- [ ] Social card meta tags for sharing
 
 ### Out of Scope
 
 - Release history or changelog — just the current count
-- Version number display — just days
 - Notifications or alerts — passive display only
 - User accounts or persistence — stateless page load
+- Multiple repo tracking — single-purpose for Claude Code only
 
 ## Context
 
 - Claude Code releases are published to GitHub at anthropics/claude-code
 - The GitHub releases API is public and doesn't require authentication for basic access
 - The humor comes from the construction site "days without incident" sign format
+- v1 shipped with full functionality — construction sign styling, day count, and snark system
 
 ## Constraints
 
@@ -45,8 +64,13 @@ Show the day count with personality — the number and the snark are the whole p
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| GitHub API over npm registry | More reliable, includes release dates directly | — Pending |
-| No framework | Single page doesn't warrant React/Vue complexity | — Pending |
+| GitHub API over npm registry | More reliable, includes release dates directly | ✓ Good |
+| No framework | Single page doesn't warrant React/Vue complexity | ✓ Good |
+| 5-minute cache TTL | Balance freshness vs rate limits (60 req/hour) | ✓ Good |
+| UTC midnight normalization | Consistent day counts across timezones | ✓ Good |
+| 6 snark tiers | More nuance than minimum 4 required | ✓ Good |
+| Yellow/black color scheme | Authentic construction sign aesthetic | ✓ Good |
+| Text-shadow for label contrast | Ensures readability on diagonal stripes | ✓ Good |
 
 ---
-*Last updated: 2026-01-23 after initialization*
+*Last updated: 2026-01-23 after v1 milestone*
