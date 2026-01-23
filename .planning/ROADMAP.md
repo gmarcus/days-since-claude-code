@@ -46,10 +46,10 @@ Plans:
   2. Message tone escalates appropriately across at least 4 tiers (calm -> concerned -> worried -> panic)
   3. Day 0-3 shows celebratory/calm messaging
   4. Day 15+ shows increasingly dramatic/panicked messaging
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 02-01: TBD
+- [ ] 02-01-PLAN.md - Snark tier system with message rotation and visual escalation
 
 ## Progress
 
@@ -59,8 +59,8 @@ Phases execute in numeric order: 1 -> 2
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Display & API | 4/4 | ✓ Complete | 2026-01-23 |
-| 2. Snark System | 0/? | Not started | - |
+| 2. Snark System | 0/1 | Not started | - |
 
 ---
 *Roadmap created: 2026-01-23*
-*Last updated: 2026-01-23 — Phase 1 complete*
+*Last updated: 2026-01-23 — Phase 2 planned*
