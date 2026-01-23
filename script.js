@@ -3,6 +3,132 @@ const CACHE_KEY = 'claude-code-release';
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes in milliseconds
 const API_URL = 'https://api.github.com/repos/anthropics/claude-code/releases/latest';
 
+// Snark messaging system - escalating tones based on days since release
+const SNARK_TIERS = {
+    0: {
+        name: 'calm',
+        messages: [
+            'Fresh off the build server. Pristine.',
+            'Release notes still warm. Enjoy it.',
+            'The deploy pipeline is satisfied.',
+            'All systems nominal. For now.',
+            'CI/CD gods are pleased today.',
+            'Ship it energy achieved.',
+            'The sprint ended on time. Remarkable.'
+        ]
+    },
+    1: {
+        name: 'content',
+        messages: [
+            'Still within acceptable parameters.',
+            'The backlog can wait another day.',
+            'Tech debt? What tech debt?',
+            'Standup was brief. Life is good.',
+            'No hotfixes required. Yet.',
+            'Works on my machine. Works everywhere.',
+            'The Jira board is suspiciously calm.',
+            'Tests are passing. Suspiciously.'
+        ]
+    },
+    2: {
+        name: 'concerned',
+        messages: [
+            'Starting to eye the release calendar...',
+            'The PM asked about the roadmap.',
+            'Someone mentioned "quick fix" in Slack.',
+            'Git blame is getting more frequent.',
+            'Sprint velocity discussions incoming.',
+            'The product owner is "just checking in".',
+            'Dependency updates are piling up.',
+            'Code review queue growing longer.'
+        ]
+    },
+    3: {
+        name: 'worried',
+        messages: [
+            'This is fine. Everything is fine.',
+            'The build server makes concerning noises.',
+            'Feature flags are multiplying.',
+            'Someone scheduled a "sync" meeting.',
+            'The intern asked about deployment.',
+            'Merge conflicts breeding in the shadows.',
+            'QA has "a few questions".',
+            'The on-call rotation gets nervous.',
+            'Docker containers getting restless.'
+        ]
+    },
+    4: {
+        name: 'panic',
+        messages: [
+            'SHIP SOMETHING. ANYTHING.',
+            'THE SPRINT BOARD IS ON FIRE.',
+            'RED ALERT. DEPLOY STATIONS.',
+            'Management wants a "status update".',
+            'The tech debt has become sentient.',
+            'FRIDAY DEPLOY LOOKING REAL TEMPTING.',
+            'Stack Overflow visits: CRITICAL.',
+            'The CI pipeline is crying.',
+            'EMERGENCY STANDUP CONVENED.'
+        ]
+    },
+    5: {
+        name: 'meltdown',
+        messages: [
+            '{days} DAYS. {days}! THE COMMIT HISTORY WEEPS.',
+            'DAY {days}: THE BACKLOG HAS CONSUMED ALL HOPE.',
+            '{days} DAYS WITHOUT RELEASE. SEND COFFEE. SEND HELP.',
+            'THE DEPLOYMENT SCRIPTS HAVE FILED FOR ABANDONMENT. {days} DAYS.',
+            'DAY {days}: WE HAVE FORGOTTEN WHAT GREEN BUILDS LOOK LIKE.',
+            '{days} DAYS. THE INTERNS HAVE STAGED A REBELLION.',
+            'ALERT: {days} DAYS. GIT PUSH IS NOW A DISTANT MEMORY.',
+            'DAY {days}. THE STAND-UP HAS BECOME A SIT-DOWN. A LIE-DOWN.',
+            '{days} DAYS. EVEN THE RUBBER DUCK HAS GIVEN UP.'
+        ]
+    }
+};
+
+// Snark tier selection based on day count
+function getTierForDays(days) {
+    if (days <= 1) return 0;
+    if (days <= 4) return 1;
+    if (days <= 7) return 2;
+    if (days <= 13) return 3;
+    if (days <= 29) return 4;
+    return 5;
+}
+
+// Get snark message with rotation for variety
+function getSnarkMessage(days) {
+    const tierLevel = getTierForDays(days);
+    const tier = SNARK_TIERS[tierLevel];
+    const messages = tier.messages;
+
+    let messageIndex;
+    try {
+        // Get stored rotation index
+        const storedIndex = parseInt(localStorage.getItem('snark-index') || '0', 10);
+        messageIndex = storedIndex % messages.length;
+        // Increment for next visit (mod 1000 to prevent overflow)
+        localStorage.setItem('snark-index', String((storedIndex + 1) % 1000));
+    } catch (e) {
+        // Private browsing fallback - random selection
+        messageIndex = Math.floor(Math.random() * messages.length);
+    }
+
+    let message = messages[messageIndex];
+
+    // Replace {days} placeholder for high tiers
+    if (tierLevel >= 4) {
+        message = message.replace(/\{days\}/g, String(days));
+    }
+
+    return {
+        message: message,
+        tierLevel: tierLevel,
+        tierName: tier.name
+    };
+}
+
 // localStorage TTL Wrapper
 function setWithExpiry(key, value, ttlMs) {
     const item = {
