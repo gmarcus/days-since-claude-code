@@ -29,12 +29,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Page shows graceful error message when GitHub API fails or is rate-limited
   6. Day count reflects actual days since last release (UTC normalized)
   7. Repeat visits within cache TTL do not trigger additional API calls
-**Plans**: 3 plans
+**Plans**: 4 plans
 
 Plans:
 - [x] 01-01-PLAN.md - HTML/CSS foundation with construction sign styling
 - [x] 01-02-PLAN.md - JavaScript data layer with GitHub API integration
 - [x] 01-03-PLAN.md - Gap closure: Fix color scheme to yellow/black
+- [x] 01-04-PLAN.md - Gap closure: Fix text contrast for day-label
 
 ### Phase 2: Snark System
 **Goal**: User experiences escalating personality through snark messages that match the day count
@@ -57,7 +58,7 @@ Phases execute in numeric order: 1 -> 2
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Display & API | 3/3 | ✓ Complete | 2026-01-23 |
+| 1. Core Display & API | 4/4 | ✓ Complete | 2026-01-23 |
 | 2. Snark System | 0/? | Not started | - |
 
 ---

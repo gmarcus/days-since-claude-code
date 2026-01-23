@@ -1,13 +1,14 @@
 ---
 phase: 01-core-display-api
-verified: 2026-01-23T09:42:00Z
+verified: 2026-01-23T10:10:00Z
 status: passed
 score: 7/7 success criteria verified
 re_verification: 
-  previous_status: gaps_found
-  previous_score: 6/7
+  previous_status: passed
+  previous_score: 7/7
+  previous_verified: 2026-01-23T09:42:00Z
   gaps_closed:
-    - "Page displays yellow/black industrial construction sign aesthetic"
+    - "Day label text readable against both yellow and black stripes (via text-shadow)"
   gaps_remaining: []
   regressions: []
 ---
@@ -15,9 +16,9 @@ re_verification:
 # Phase 1: Core Display & API Verification Report
 
 **Phase Goal:** User can view accurate day count since last Claude Code release in a construction sign styled page  
-**Verified:** 2026-01-23T09:42:00Z  
+**Verified:** 2026-01-23T10:10:00Z  
 **Status:** passed  
-**Re-verification:** Yes — after gap closure via plan 01-03
+**Re-verification:** Yes — after gap closure via plan 01-04 (text-shadow contrast fix)
 
 ## Goal Achievement
 
@@ -42,14 +43,14 @@ re_verification:
 | Artifact | Expected | Exists | Substantive | Wired | Status |
 |----------|----------|--------|-------------|-------|--------|
 | `index.html` | Page structure with loading/content/error sections | ✓ (30 lines) | ✓ (contains id="day-count", all sections) | ✓ (linked by style.css, script.js) | ✓ VERIFIED |
-| `style.css` | Construction sign styling with yellow/black stripes | ✓ (153 lines) | ✓ (repeating-linear-gradient with stripe vars, clamp() typography) | ✓ (used by index.html) | ✓ VERIFIED |
+| `style.css` | Construction sign styling with yellow/black stripes | ✓ (163 lines) | ✓ (repeating-linear-gradient with stripe vars, clamp() typography) | ✓ (used by index.html) | ✓ VERIFIED |
 | `script.js` | Data fetching, caching, day calculation, DOM updates | ✓ (168 lines) | ✓ (complete implementation, no stubs) | ✓ (manipulates DOM, fetches API) | ✓ VERIFIED |
 
 **Artifact Summary:**
-- All artifacts exist and are substantive (351 total lines)
+- All artifacts exist and are substantive (361 total lines, +10 from previous)
 - No stub patterns detected (0 TODO/FIXME/placeholder comments)
 - All exports present and wired correctly
-- Color scheme gap CLOSED: yellow/black via CSS custom properties
+- Text-shadow gap CLOSED: .day-label has yellow halo for contrast
 
 ### Key Link Verification
 
@@ -59,7 +60,8 @@ re_verification:
 |------|-----|-----|--------|---------|
 | index.html | style.css | stylesheet link | ✓ WIRED | `<link rel="stylesheet" href="style.css">` at line 10 |
 | index.html | Google Fonts | font import | ✓ WIRED | `fonts.googleapis.com` preconnect + link at lines 7-9 |
-| style.css | stripe colors | CSS custom properties | ✓ WIRED | --color-stripe-primary/secondary used in 6 locations |
+| style.css | stripe colors | CSS custom properties | ✓ WIRED | --color-stripe-primary/secondary used in 14+4 locations |
+| style.css | .day-label | text-shadow | ✓ WIRED | Multi-directional 1px text-shadow at lines 66-70, 157-161 |
 
 #### JavaScript Links
 
@@ -77,13 +79,14 @@ re_verification:
 - Error Handling → DOM: showError() updates errorMessage.textContent at line 151
 - Cache Check → Fetch Bypass: getWithExpiry() returns cached value, fetch only on cache miss
 - Color Urgency: Dynamic color based on day count (green 0-7, yellow 8-14, red 15+)
+- Text Contrast: .day-label text-shadow provides yellow halo on dark text (NEW)
 
 ### Requirements Coverage
 
 | Requirement | Status | Supporting Criteria | Notes |
 |-------------|--------|---------------------|-------|
 | DISP-01: Large prominent day count | ✓ SATISFIED | Criterion #1 | clamp(4rem, 15vw + 1rem, 15rem) with weight 800 |
-| DISP-02: Yellow/black industrial aesthetic | ✓ SATISFIED | Criterion #2 | #FFD700 / #1a1a1a stripe pattern, fixed in plan 01-03 |
+| DISP-02: Yellow/black industrial aesthetic | ✓ SATISFIED | Criterion #2 | #FFD700 / #1a1a1a stripe pattern |
 | DISP-03: Responsive layout | ✓ SATISFIED | Criterion #3 | Mobile @media with 30px stripes, landscape handling |
 | DISP-04: Loading state | ✓ SATISFIED | Criterion #4 | Spinner animation, state transitions via classList |
 | DATA-01: Fetch from GitHub API | ✓ SATISFIED | Criterion #6 | fetch(API_URL) with error handling |
@@ -108,44 +111,60 @@ re_verification:
 - UTC midnight normalization prevents DST issues (lines 44-53)
 - Construction-themed error messages maintain aesthetic (lines 145-149)
 - Color urgency theming (green/yellow/red based on day count at lines 130-136)
+- Multi-directional text-shadow for outline effect (lines 66-70, 157-161 in style.css)
 
 **Issues:**
 - ✓ All previous issues resolved
 
 ### Gap Closure Analysis
 
-#### Previous Gap: Color Scheme Mismatch
+#### Previous Gap: .day-label Text Contrast
 
-**Original Issue (from 2026-01-23T01:32:10Z verification):**
-- ROADMAP required "yellow/black industrial construction sign aesthetic"
-- Implementation used orange (#ff6600) / white (#ffffff)
-- Root cause: 01-CONTEXT.md specified orange/white barricade style
+**Original Issue (from UAT after 01-03):**
+- .day-label uses color: var(--color-black) which has no contrast against black stripes
+- Dark text (#1a1a1a) disappears when positioned over black stripes in diagonal background
+- UAT identified readability issue: "DAYS SINCE LAST RELEASE" label unreadable
 
-**Closure via Plan 01-03:**
-- Added --color-stripe-primary: #FFD700 (golden yellow)
-- Added --color-stripe-secondary: #1a1a1a (black)
-- Updated all stripe gradients to use new custom properties
-- Maintained orange/white vars for potential future use
+**Closure via Plan 01-04:**
+- Added multi-directional 1px text-shadow to .day-label at lines 66-70
+- Used var(--color-stripe-primary) for yellow (#FFD700) halo effect
+- Applied same text-shadow in landscape media query at lines 157-161
+- Creates outline around dark text for contrast against both stripe colors
 
 **Verification:**
-- Line 10 style.css: `--color-stripe-primary: #FFD700;` ✓
-- Line 11 style.css: `--color-stripe-secondary: #1a1a1a;` ✓
-- Lines 26-29: Body gradient uses var(--color-stripe-primary/secondary) ✓
-- Lines 122-125: Mobile gradient uses var(--color-stripe-primary/secondary) ✓
-- Line 73: Loader border uses var(--color-stripe-primary) ✓
-- Line 104: Error border uses var(--color-stripe-primary) ✓
+- Line 66-70 style.css: text-shadow with 4-directional 1px offset ✓
+- Uses var(--color-stripe-primary) for yellow halo ✓
+- Lines 157-161: Same text-shadow in landscape @media ✓
+- Against yellow stripes: dark text visible directly ✓
+- Against black stripes: yellow halo provides contrast ✓
 
-**Status:** ✓ GAP CLOSED — All references now use yellow/black color scheme
+**Implementation Details:**
+```css
+text-shadow:
+    1px 1px 0 var(--color-stripe-primary),
+    -1px -1px 0 var(--color-stripe-primary),
+    1px -1px 0 var(--color-stripe-primary),
+    -1px 1px 0 var(--color-stripe-primary);
+```
+
+**Status:** ✓ GAP CLOSED — .day-label text now readable against all background stripes
 
 ### Regression Check
 
-All 6 previously verified criteria remain verified:
+All 7 previously verified criteria remain verified:
 - ✓ Criterion #1: Large prominent day count (no changes to .day-count styles)
-- ✓ Criterion #3: Responsive layout (media queries unchanged)
+- ✓ Criterion #2: Yellow/black aesthetic (colors unchanged)
+- ✓ Criterion #3: Responsive layout (media queries unchanged except .day-label enhancement)
 - ✓ Criterion #4: Loading indicator (HTML/JS unchanged)
 - ✓ Criterion #5: Error messages (script.js unchanged)
 - ✓ Criterion #6: UTC day calculation (script.js unchanged)
 - ✓ Criterion #7: Cache behavior (script.js unchanged)
+
+**Changes in Plan 01-04:**
+- Added text-shadow to .day-label (lines 66-70)
+- Added text-shadow to landscape .day-label (lines 157-161)
+- No other files modified
+- +10 lines to style.css (153 → 163 lines)
 
 **Regressions:** 0 (no previously passing criteria now failing)
 
@@ -200,44 +219,58 @@ All 6 previously verified criteria remain verified:
 **Why human:** Requires knowing current day count and visual color verification  
 **Automated check:** ✓ Color logic verified (lines 130-136 in script.js)
 
+#### 8. Label Text Contrast (NEW)
+
+**Test:** Open page, scroll to position .day-label over different stripe colors  
+**Expected:** "DAYS SINCE LAST RELEASE" readable when over both yellow and black stripes  
+**Why human:** Visual contrast assessment across diagonal stripe pattern  
+**Automated check:** ✓ Text-shadow logic verified (multi-directional 1px yellow halo)
+
 ---
 
 ## Verification Methodology
 
-**Approach:** Goal-backward re-verification focusing on previously failed color scheme gap
+**Approach:** Goal-backward re-verification focusing on text-shadow contrast fix
 
-**Mode:** RE-VERIFICATION (previous verification from 2026-01-23T01:32:10Z had 1 gap)
+**Mode:** RE-VERIFICATION #2 (previous verification from 2026-01-23T09:42:00Z was already passed)
 
 **Checks Performed:**
-1. ✓ Loaded previous VERIFICATION.md frontmatter with gaps
-2. ✓ Extracted must_haves and gap: "Page displays yellow/black industrial construction sign aesthetic"
-3. ✓ Full 3-level verification of failed item (color scheme):
-   - Exists: ✓ style.css line 10-11 has stripe color custom properties
-   - Substantive: ✓ #FFD700 (yellow) and #1a1a1a (black) are correct values
-   - Wired: ✓ 6 locations use var(--color-stripe-primary/secondary)
-4. ✓ Quick regression check on 6 previously passed items
+1. ✓ Loaded previous VERIFICATION.md (status: passed, 7/7)
+2. ✓ Identified new change: Plan 01-04 added text-shadow to .day-label
+3. ✓ Full 3-level verification of modified artifact (style.css):
+   - Exists: ✓ style.css has 163 lines (+10 from previous 153)
+   - Substantive: ✓ text-shadow with 4-directional 1px offset using --color-stripe-primary
+   - Wired: ✓ Applied to both base .day-label and landscape media query
+4. ✓ Regression check on all 7 previously passed criteria (all still passing)
 5. ✓ Anti-pattern re-scan (0 stubs, 0 TODOs)
 6. ✓ Requirements coverage re-verified (8/8 satisfied)
 7. ✓ Key link verification (all DOM/API/cache links intact)
 
 **Files Analyzed:**
-- index.html (30 lines) — unchanged from previous verification
-- style.css (153 lines) — +3 lines (added stripe color vars)
-- script.js (168 lines) — unchanged from previous verification
+- index.html (30 lines) — unchanged
+- style.css (163 lines) — +10 lines (added text-shadow to .day-label)
+- script.js (168 lines) — unchanged
 
-**Total Implementation:** 351 lines of production code, 0 stubs detected
+**Total Implementation:** 361 lines of production code, 0 stubs detected
 
 **Gap Closure Summary:**
-- Previous gaps: 1 (color scheme)
-- Gaps closed: 1 (via plan 01-03)
-- Gaps remaining: 0
+- Previous status: passed (7/7) after plan 01-03
+- New enhancement: Text-shadow for .day-label contrast (plan 01-04)
+- Current gaps: 0
 - Regressions: 0
-- New score: 7/7 (was 6/7)
+- Current score: 7/7 (maintained)
+
+**Enhancement Summary:**
+- Plan 01-04 improved existing passing phase by adding text-shadow for better contrast
+- All 7 ROADMAP criteria still verified
+- No regressions introduced
+- Industrial construction aesthetic maintained
 
 ---
 
-_Verified: 2026-01-23T09:42:00Z_  
+_Verified: 2026-01-23T10:10:00Z_  
 _Verifier: Claude (gsd-verifier)_  
-_Verification Mode: Re-verification after gap closure_  
-_Previous Status: gaps_found (6/7)_  
-_Current Status: passed (7/7)_
+_Verification Mode: Re-verification #2 after enhancement (plan 01-04)_  
+_Previous Status: passed (7/7)_  
+_Current Status: passed (7/7)_  
+_Change: Text-shadow contrast enhancement for .day-label_
