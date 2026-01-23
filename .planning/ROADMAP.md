@@ -13,7 +13,7 @@ This roadmap delivers a single-page novelty web app that displays days since the
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Core Display & API** - Working day counter with construction sign styling and GitHub API integration
-- [ ] **Phase 2: Snark System** - Escalating personality messages based on day count thresholds
+- [x] **Phase 2: Snark System** - Escalating personality messages based on day count thresholds
 
 ## Phase Details
 
@@ -49,7 +49,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 02-01-PLAN.md - Snark tier system with message rotation and visual escalation
+- [x] 02-01-PLAN.md - Snark tier system with message rotation and visual escalation
 
 ## Progress
 
@@ -59,8 +59,8 @@ Phases execute in numeric order: 1 -> 2
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Display & API | 4/4 | ✓ Complete | 2026-01-23 |
-| 2. Snark System | 0/1 | Not started | - |
+| 2. Snark System | 1/1 | ✓ Complete | 2026-01-23 |
 
 ---
 *Roadmap created: 2026-01-23*
-*Last updated: 2026-01-23 — Phase 2 planned*
+*Last updated: 2026-01-23 — Phase 2 complete, milestone complete*

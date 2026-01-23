@@ -48,8 +48,8 @@
 | DISP-02 | Phase 1 | Complete |
 | DISP-03 | Phase 1 | Complete |
 | DISP-04 | Phase 1 | Complete |
-| DISP-05 | Phase 2 | Pending |
-| DISP-06 | Phase 2 | Pending |
+| DISP-05 | Phase 2 | Complete |
+| DISP-06 | Phase 2 | Complete |
 | DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 1 | Complete |
 | DATA-03 | Phase 1 | Complete |
@@ -62,4 +62,4 @@
 
 ---
 *Requirements defined: 2026-01-23*
-*Last updated: 2026-01-23 after roadmap creation*
+*Last updated: 2026-01-23 — all v1 requirements complete*
