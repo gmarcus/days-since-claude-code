@@ -63,6 +63,11 @@ main {
     text-transform: uppercase;
     letter-spacing: 0.15em;
     color: var(--color-black);
+    text-shadow:
+        1px 1px 0 var(--color-stripe-primary),
+        -1px -1px 0 var(--color-stripe-primary),
+        1px -1px 0 var(--color-stripe-primary),
+        -1px 1px 0 var(--color-stripe-primary);
     margin-top: 0.5rem;
 }
 
@@ -149,5 +154,10 @@ main {
     .day-label {
         font-size: clamp(0.875rem, 2vh + 0.5rem, 1.25rem);
         margin-top: 0.25rem;
+        text-shadow:
+            1px 1px 0 var(--color-stripe-primary),
+            -1px -1px 0 var(--color-stripe-primary),
+            1px -1px 0 var(--color-stripe-primary),
+            -1px 1px 0 var(--color-stripe-primary);
     }
 }
