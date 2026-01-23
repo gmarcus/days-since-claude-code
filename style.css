@@ -71,6 +71,73 @@ main {
     margin-top: 0.5rem;
 }
 
+/* Snark message - personality layer */
+.snark-message {
+    font-family: 'Big Shoulders Stencil Display', sans-serif;
+    font-weight: 400;
+    font-size: clamp(0.875rem, 2vw + 0.5rem, 1.25rem);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Snark tier 0-1: calm/content - standard black text with yellow outline */
+.snark-message.snark-tier-0,
+.snark-message.snark-tier-1 {
+    color: var(--color-black);
+    text-shadow:
+        1px 1px 0 var(--color-stripe-primary),
+        -1px -1px 0 var(--color-stripe-primary),
+        1px -1px 0 var(--color-stripe-primary),
+        -1px 1px 0 var(--color-stripe-primary);
+}
+
+/* Snark tier 2-3: concerned/worried - bolder weight, darker shadow */
+.snark-message.snark-tier-2,
+.snark-message.snark-tier-3 {
+    color: var(--color-black);
+    font-weight: 800;
+    text-shadow:
+        2px 2px 0 var(--color-stripe-primary),
+        -1px -1px 0 var(--color-stripe-primary),
+        1px -1px 0 var(--color-stripe-primary),
+        -1px 1px 0 var(--color-stripe-primary);
+}
+
+/* Snark tier 4: panic - red text, heavy shadow */
+.snark-message.snark-tier-4 {
+    color: var(--color-red);
+    font-weight: 800;
+    text-shadow:
+        2px 2px 0 var(--color-black),
+        -1px -1px 0 var(--color-black),
+        1px -1px 0 var(--color-black),
+        -1px 1px 0 var(--color-black);
+}
+
+/* Snark tier 5: meltdown - red, larger, subtle pulse */
+.snark-message.snark-tier-5 {
+    color: var(--color-red);
+    font-weight: 800;
+    font-size: clamp(1rem, 2.5vw + 0.5rem, 1.5rem);
+    text-shadow:
+        3px 3px 0 var(--color-black),
+        -1px -1px 0 var(--color-black),
+        1px -1px 0 var(--color-black),
+        -1px 1px 0 var(--color-black);
+    animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+@keyframes subtle-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+}
+
 /* Loading spinner */
 .loader {
     width: 48px;
@@ -136,6 +203,11 @@ main {
         letter-spacing: 0.1em;
     }
 
+    .snark-message {
+        font-size: clamp(0.75rem, 3vw, 1rem);
+        padding: 0.5rem;
+    }
+
     .error-message {
         padding: 1rem 1.5rem;
     }
@@ -159,5 +231,10 @@ main {
             -1px -1px 0 var(--color-stripe-primary),
             1px -1px 0 var(--color-stripe-primary),
             -1px 1px 0 var(--color-stripe-primary);
+    }
+
+    .snark-message {
+        font-size: clamp(0.75rem, 2vh + 0.25rem, 1rem);
+        margin-top: 0.5rem;
     }
 }
