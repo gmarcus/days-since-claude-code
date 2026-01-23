@@ -101,3 +101,68 @@ async function fetchLatestRelease() {
 
     return releaseData;
 }
+
+// DOM element references
+const elements = {
+    loading: document.getElementById('loading'),
+    content: document.getElementById('content'),
+    error: document.getElementById('error'),
+    dayCount: document.getElementById('day-count'),
+    errorMessage: document.getElementById('error-message')
+};
+
+// State transition functions
+function showLoading() {
+    elements.loading.classList.remove('hidden');
+    elements.content.classList.add('hidden');
+    elements.error.classList.add('hidden');
+}
+
+function showContent(days) {
+    elements.loading.classList.add('hidden');
+    elements.content.classList.remove('hidden');
+    elements.error.classList.add('hidden');
+
+    elements.dayCount.textContent = days;
+
+    // Update color based on day count (urgency)
+    // 0-7: green (calm), 8-14: yellow (concerned), 15+: red (alarming)
+    if (days <= 7) {
+        elements.dayCount.style.color = 'var(--color-green)';
+    } else if (days <= 14) {
+        elements.dayCount.style.color = 'var(--color-yellow)';
+    } else {
+        elements.dayCount.style.color = 'var(--color-red)';
+    }
+}
+
+function showError(message) {
+    elements.loading.classList.add('hidden');
+    elements.content.classList.add('hidden');
+    elements.error.classList.remove('hidden');
+
+    // Construction-themed error messages
+    const themedMessage = message.includes('Rate limited')
+        ? 'WORK ZONE OVERLOADED - Try again in a minute'
+        : message.includes('Network')
+        ? 'ROAD CLOSED - Check your connection'
+        : 'UNDER ACTUAL CONSTRUCTION - ' + message;
+
+    elements.errorMessage.textContent = themedMessage;
+}
+
+// Main initialization
+async function init() {
+    showLoading();
+
+    try {
+        const release = await fetchLatestRelease();
+        const days = daysSince(release.published_at);
+        showContent(days);
+    } catch (error) {
+        showError(error.message);
+    }
+}
+
+// Run on page load
+init();
