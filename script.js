@@ -55,3 +55,49 @@ function daysSince(isoDateString) {
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     return Math.floor((nowUtc - releaseUtc) / MS_PER_DAY);
 }
+
+// GitHub API Fetch with error handling
+async function fetchLatestRelease() {
+    // Check cache first
+    const cached = getWithExpiry(CACHE_KEY);
+    if (cached) {
+        return cached;
+    }
+
+    // Fetch from API
+    let response;
+    try {
+        response = await fetch(API_URL);
+    } catch (error) {
+        // Network error (offline, DNS failure)
+        throw new Error('Network error: Unable to reach GitHub');
+    }
+
+    if (!response.ok) {
+        if (response.status === 403 || response.status === 429) {
+            throw new Error('Rate limited: Too many requests to GitHub');
+        }
+        if (response.status === 404) {
+            throw new Error('Repository not found');
+        }
+        throw new Error(`GitHub API error: ${response.status}`);
+    }
+
+    let data;
+    try {
+        data = await response.json();
+    } catch (error) {
+        throw new Error('Invalid response from GitHub');
+    }
+
+    // Extract only what we need
+    const releaseData = {
+        published_at: data.published_at,
+        tag_name: data.tag_name
+    };
+
+    // Cache the result
+    setWithExpiry(CACHE_KEY, releaseData, CACHE_TTL);
+
+    return releaseData;
+}
