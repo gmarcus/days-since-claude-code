@@ -1,7 +1,7 @@
 # Requirements: Claude Code Release Tracker
 
 **Defined:** 2026-01-26
-**Core Value:** Show the day count with personality — the number and the snark are the whole point.
+**Core Value:** Show the day count with personality -- the number and the snark are the whole point.
 
 ## v1.1 Requirements
 
@@ -40,7 +40,7 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Feature | Reason |
 |---------|--------|
-| JavaScript logic changes | v1 logic (API, caching, snark tiers) unchanged — CSS/HTML only |
+| JavaScript logic changes | v1 logic (API, caching, snark tiers) unchanged -- CSS/HTML only |
 | New snark messages | Content unchanged for this milestone |
 | Dark mode | Deferred to v2 |
 | Animations | Deferred to v2 |
@@ -49,21 +49,21 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LAYOUT-01 | — | Pending |
-| LAYOUT-02 | — | Pending |
-| LAYOUT-03 | — | Pending |
-| TYPE-01 | — | Pending |
-| TYPE-02 | — | Pending |
-| TYPE-03 | — | Pending |
-| STYLE-01 | — | Pending |
-| STYLE-02 | — | Pending |
-| STYLE-03 | — | Pending |
+| LAYOUT-01 | Phase 3 | Pending |
+| LAYOUT-02 | Phase 3 | Pending |
+| LAYOUT-03 | Phase 3 | Pending |
+| TYPE-01 | Phase 3 | Pending |
+| TYPE-02 | Phase 3 | Pending |
+| TYPE-03 | Phase 3 | Pending |
+| STYLE-01 | Phase 4 | Pending |
+| STYLE-02 | Phase 4 | Pending |
+| STYLE-03 | Phase 4 | Pending |
 
 **Coverage:**
 - v1.1 requirements: 9 total
-- Mapped to phases: 0
-- Unmapped: 9 (pending roadmap)
+- Mapped to phases: 9
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-01-26*
-*Last updated: 2026-01-26 after initial definition*
+*Last updated: 2026-01-26 after roadmap creation*
