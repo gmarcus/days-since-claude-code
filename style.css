@@ -220,9 +220,31 @@ body {
         justify-content: center;
     }
 
+    .number-card {
+        padding: 2rem 3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .day-count {
+        font-size: clamp(5rem, 15vw, 7rem);
+    }
+
+    .label-days {
+        font-size: clamp(2rem, 7vw, 3rem);
+    }
+
+    .label-since {
+        font-size: clamp(1.25rem, 4.5vw, 2rem);
+    }
+
+    .label-product {
+        font-size: clamp(1.25rem, 4.5vw, 2rem);
+    }
+
     .snark-message {
-        font-size: clamp(0.75rem, 3vw, 1rem);
+        font-size: clamp(0.875rem, 3.5vw, 1.125rem);
         padding: 0.5rem;
+        margin-top: 1.5rem;
     }
 
     .error-message {
