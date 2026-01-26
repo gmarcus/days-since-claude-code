@@ -42,10 +42,10 @@ Plans:
   2. The day count number appears inside a distinct white bordered rectangle on the yellow panel
   3. Diagonal stripes fill the full page behind the yellow panel as a background frame
   4. Text below the number card reads "DAYS" (large bold), then "SINCE LAST" (medium bold), then "CLAUDE CODE RELEASE" (medium bold) in clear descending hierarchy
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 03-01: TBD
+- [ ] 03-01: Card layout restructuring with yellow panel, number card, and text hierarchy
 
 #### Phase 4: Visual Polish
 **Goal**: The sign card has complete styling with snark presentation, urgency colors, and responsive behavior
@@ -68,5 +68,5 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 1. Foundation | v1 | 3/3 | Complete | 2026-01-23 |
 | 2. Snark System | v1 | 2/2 | Complete | 2026-01-23 |
-| 3. Card Layout and Typography | v1.1 | 0/? | Not started | - |
+| 3. Card Layout and Typography | v1.1 | 0/1 | Planned | - |
 | 4. Visual Polish | v1.1 | 0/? | Not started | - |
