@@ -3,7 +3,7 @@
 ## Milestones
 
 - [x] **v1 MVP** - Phases 1-2 (shipped 2026-01-23)
-- [ ] **v1.1 UI Refresh** - Phases 3-4 (in progress)
+- [x] **v1.1 UI Refresh** - Phases 3-4 (shipped 2026-01-26)
 
 ## Phases
 
@@ -58,7 +58,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 04-01-PLAN.md — Snark handwritten font, urgency colors, and responsive polish
+- [x] 04-01: Snark handwritten font, urgency colors, and responsive polish
 
 ## Progress
 
@@ -69,4 +69,4 @@ Plans:
 | 1. Foundation | v1 | 3/3 | Complete | 2026-01-23 |
 | 2. Snark System | v1 | 2/2 | Complete | 2026-01-23 |
 | 3. Card Layout and Typography | v1.1 | 1/1 | Complete | 2026-01-26 |
-| 4. Visual Polish | v1.1 | 0/1 | Not started | - |
+| 4. Visual Polish | v1.1 | 1/1 | Complete | 2026-01-26 |

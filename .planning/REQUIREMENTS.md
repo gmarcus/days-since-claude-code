@@ -21,9 +21,9 @@ Requirements for the UI refresh milestone. Restructure layout to match sign-card
 
 ### Styling
 
-- [ ] **STYLE-01**: Snark message displayed in italic with quotation marks at bottom of yellow panel
-- [ ] **STYLE-02**: Day count number retains urgency color coding (green/yellow/red) inside white card
-- [ ] **STYLE-03**: Responsive layout maintained across mobile and desktop
+- [x] **STYLE-01**: Snark message displayed in handwritten font with quotation marks at bottom of yellow panel
+- [x] **STYLE-02**: Day count number retains urgency color coding (green/yellow/red) inside white card
+- [x] **STYLE-03**: Responsive layout maintained across mobile and desktop
 
 ## v2 Requirements
 
@@ -55,9 +55,9 @@ Deferred to future release. Tracked but not in current roadmap.
 | TYPE-01 | Phase 3 | Complete |
 | TYPE-02 | Phase 3 | Complete |
 | TYPE-03 | Phase 3 | Complete |
-| STYLE-01 | Phase 4 | Pending |
-| STYLE-02 | Phase 4 | Pending |
-| STYLE-03 | Phase 4 | Pending |
+| STYLE-01 | Phase 4 | Complete |
+| STYLE-02 | Phase 4 | Complete |
+| STYLE-03 | Phase 4 | Complete |
 
 **Coverage:**
 - v1.1 requirements: 9 total
