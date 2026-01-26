@@ -49,12 +49,12 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LAYOUT-01 | Phase 3 | Pending |
-| LAYOUT-02 | Phase 3 | Pending |
-| LAYOUT-03 | Phase 3 | Pending |
-| TYPE-01 | Phase 3 | Pending |
-| TYPE-02 | Phase 3 | Pending |
-| TYPE-03 | Phase 3 | Pending |
+| LAYOUT-01 | Phase 3 | Complete |
+| LAYOUT-02 | Phase 3 | Complete |
+| LAYOUT-03 | Phase 3 | Complete |
+| TYPE-01 | Phase 3 | Complete |
+| TYPE-02 | Phase 3 | Complete |
+| TYPE-03 | Phase 3 | Complete |
 | STYLE-01 | Phase 4 | Pending |
 | STYLE-02 | Phase 4 | Pending |
 | STYLE-03 | Phase 4 | Pending |
