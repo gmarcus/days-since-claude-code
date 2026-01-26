@@ -55,10 +55,10 @@ Plans:
   1. The snark message appears at the bottom of the yellow panel in italic text with quotation marks
   2. The day count number inside the white card changes color based on urgency tier (green/yellow/red)
   3. The layout renders correctly on both mobile and desktop viewports without breaking
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 04-01: TBD
+- [ ] 04-01-PLAN.md — Snark handwritten font, urgency colors, and responsive polish
 
 ## Progress
 
@@ -69,4 +69,4 @@ Plans:
 | 1. Foundation | v1 | 3/3 | Complete | 2026-01-23 |
 | 2. Snark System | v1 | 2/2 | Complete | 2026-01-23 |
 | 3. Card Layout and Typography | v1.1 | 1/1 | Complete | 2026-01-26 |
-| 4. Visual Polish | v1.1 | 0/? | Not started | - |
+| 4. Visual Polish | v1.1 | 0/1 | Not started | - |
