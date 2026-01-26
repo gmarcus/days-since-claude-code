@@ -213,7 +213,11 @@ body {
     }
 
     .sign-panel {
-        padding: 1.5rem 1rem;
+        padding: 2.5rem 1.5rem;
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
 
     .snark-message {
