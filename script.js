@@ -253,13 +253,14 @@ function showContent(days) {
     elements.dayCount.textContent = days;
 
     // Update color based on day count (urgency)
-    // 0-7: green (calm), 8-14: yellow (concerned), 15+: red (alarming)
+    // 0-7: green (calm), 8-14: amber (concerned), 15+: red (alarming)
+    // Uses darkened urgency colors that pass WCAG AA on cream background
     if (days <= 7) {
-        elements.dayCount.style.color = 'var(--color-green)';
+        elements.dayCount.style.color = 'var(--color-urgency-green)';
     } else if (days <= 14) {
-        elements.dayCount.style.color = 'var(--color-yellow)';
+        elements.dayCount.style.color = 'var(--color-urgency-amber)';
     } else {
-        elements.dayCount.style.color = 'var(--color-red)';
+        elements.dayCount.style.color = 'var(--color-urgency-red)';
     }
 
     // Display snark message
@@ -270,8 +271,8 @@ function showContent(days) {
 function displaySnark(days) {
     const { message, tierLevel } = getSnarkMessage(days);
 
-    // Set message text
-    elements.snarkMessage.textContent = message;
+    // Set message text with curly double quotation marks
+    elements.snarkMessage.textContent = '\u201C' + message + '\u201D';
 
     // Remove all tier classes, add current tier
     elements.snarkMessage.className = 'snark-message';
