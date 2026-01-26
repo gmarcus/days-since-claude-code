@@ -31,7 +31,11 @@ Show the day count with personality — the number and the snark are the whole p
 
 ### Active
 
-(None — see v2 enhancements below)
+- [ ] Restructure layout into centered sign-shaped card over striped background
+- [ ] Number displayed inside white bordered card on yellow panel
+- [ ] Split label into "DAYS" / "SINCE LAST" / "CLAUDE CODE RELEASE" hierarchy
+- [ ] Italic quoted snark message at bottom of yellow panel
+- [ ] Retain urgency color coding (green/yellow/red) on number inside white card
 
 ### v2 Enhancements (Future)
 
@@ -46,6 +50,17 @@ Show the day count with personality — the number and the snark are the whole p
 - Notifications or alerts — passive display only
 - User accounts or persistence — stateless page load
 - Multiple repo tracking — single-purpose for Claude Code only
+
+## Current Milestone: v1.1 UI Refresh
+
+**Goal:** Restructure the layout from floating text on stripes to a proper sign-shaped card, matching the target mockup.
+
+**Target features:**
+- Centered yellow panel over striped background
+- White bordered card containing the day count number
+- Clear text hierarchy: DAYS / SINCE LAST / CLAUDE CODE RELEASE
+- Italic quoted snark message
+- Urgency color coding preserved on number
 
 ## Context
 
@@ -73,4 +88,4 @@ Show the day count with personality — the number and the snark are the whole p
 | Text-shadow for label contrast | Ensures readability on diagonal stripes | ✓ Good |
 
 ---
-*Last updated: 2026-01-23 after v1 milestone*
+*Last updated: 2026-01-26 after v1.1 milestone start*

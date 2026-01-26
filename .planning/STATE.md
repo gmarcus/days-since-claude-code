@@ -2,25 +2,26 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-01-23)
+See: .planning/PROJECT.md (updated 2026-01-26)
 
 **Core value:** Show the day count with personality — the number and the snark are the whole point.
-**Current focus:** Planning next milestone
+**Current focus:** v1.1 UI Refresh
 
 ## Current Position
 
-Phase: N/A (milestone complete)
-Plan: N/A
-Status: v1 shipped, ready for next milestone
-Last activity: 2026-01-23 — v1 milestone complete
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-01-26 — Milestone v1.1 started
 
-Progress: [██████████] v1 SHIPPED
+Progress: ░░░░░░░░░░ 0%
 
 ## Milestones
 
 | Version | Status | Shipped |
 |---------|--------|---------|
 | v1 MVP | Complete | 2026-01-23 |
+| v1.1 UI Refresh | Active | — |
 
 See: .planning/MILESTONES.md for full history
 
@@ -40,7 +41,7 @@ Key architectural decisions from v1:
 
 ### Pending Todos
 
-None - milestone complete.
+None.
 
 ### Blockers/Concerns
 
@@ -48,7 +49,7 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-01-23
-Stopped at: v1 milestone complete
+Last session: 2026-01-26
+Stopped at: Defining v1.1 requirements
 Resume file: None
-Next step: /gsd:new-milestone for v2
+Next step: Define requirements → create roadmap
