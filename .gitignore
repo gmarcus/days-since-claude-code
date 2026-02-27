@@ -88,3 +88,8 @@ credentials.json
 
 # Local configuration
 *.local
+
+
+# Claude
+.claude/settings.local.json
+.claude/worktrees/
